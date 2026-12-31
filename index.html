@@ -152,11 +152,12 @@ const tick=(id,t,s,x)=>`<div class="row"><button class="tick grow" data-tick="${
 const emp=t=>`<p class="mut">${ready?t:'લોડ થાય છે…'}</p>`;
 function stops(i){const a=D[i].s.map(([t,n,q,m])=>({t,n,q,m}));rows('stop').filter(x=>+x.day===i).sort((a,b)=>a.at-b.at).forEach(x=>a.push({t:x.time,n:x.name,q:x.q,m:x.note,id:x.id}));return a}
 const dayTxt=i=>`*${D[i].d} ${MN[M]}, ${WD[dt(D[i].d).getDay()]}: ${D[i].c}*\n`+stops(i).map(s=>`• ${s.t?s.t+' ':''}${s.n}${s.m?' ('+s.m+')':''}`).join('\n')+(D[i].w?'\n⚠️ '+D[i].w:'');
+const goH=i=>D[i].g?.length?`<h2 style="margin-top:12px">કેવી રીતે જવું</h2><p class="mut">ભાવ બેસતાં પહેલાં નક્કી કરો. નકશો જ્યાંથી વાહન લેવાનું છે કે જ્યાં પહોંચવાનું છે તે બતાવે છે.</p><div class="list">${D[i].g.map(([f,b,o,q])=>`<div class="row"><div class="grow"><h3>${esc(f)}</h3><p>${esc(b)}</p>${o?`<p class="mut">${esc(o)}</p>`:''}</div>${map(q)}</div>`).join('')}</div>`:'';
 const stopH=i=>stops(i).map(s=>`<div class="stop"><i></i><div><div class="row"><div class="grow"><p class="mut">${esc(s.t)}</p><h3>${esc(s.n)}</h3><p>${esc(s.m)}</p></div>${map(s.q)}${s.id?`<button data-open="stop" data-id="${esc(s.id)}">બદલો</button>`:''}</div></div></div>`).join('');
 function draw(){
  const n=calc(),t0=pd(now()),diff=Math.round((dt(D[0].d)-t0)/864e5),cur=diff<=0&&diff>-D.length?-diff:-1;
  $('cd').textContent=diff>0?diff+' દિવસ':cur>=0?'દિવસ '+(cur+1):'જય ગંગે';$('cdt').textContent=diff>0?'ટ્રીપ શરૂ થવામાં બાકી':cur>=0?D[cur].c:'ટ્રીપ પૂરી થઈ';
- h('today',cur>=0?`<h2>આજનો પ્લાન</h2>${D[cur].w?`<div class="warn">${D[cur].w}</div>`:''}${stopH(cur)}`:'');
+ h('today',cur>=0?`<h2>આજનો પ્લાન</h2>${D[cur].w?`<div class="warn">${D[cur].w}</div>`:''}${stopH(cur)}${goH(cur)}`:'');
  const T1=ready?rs(n.tot):'…';$('htot').textContent=$('mtot').textContent=T1;
  $('hset').textContent=!ready?'':n.owe.length?n.owe.map(([f,t,m])=>`${who(f)} ${who(t)}ને ${rs(m)} આપે`).join(' · '):n.tot?'બધાનો હિસાબ સરખો છે':'હજી કોઈ ખર્ચ નાખ્યો નથી';
  $('mper').textContent=ready&&n.tot?'સરેરાશ એક કપલના '+rs(Math.round(n.tot/3)):'';
@@ -165,7 +166,7 @@ function draw(){
  h('todo',[...td,...dn].map(x=>tick(x[0],x[1],fd(x[2])+(x[3]?' · '+x[3]:''))).join(''));
  $('meet').textContent=S.set.meet?.text||'હજી નક્કી નથી. હરિદ્વાર પહોંચીને એક જગ્યા નક્કી કરી અહીં લખી દો.';
  h('days',D.map((x,i)=>`<button data-day="${i}" aria-current="${i===day}"><b>${x.d}</b><span>${WD[dt(x.d).getDay()]}</span></button>`).join(''));
- h('day',`<h3 style="font-size:23px">${D[day].c}</h3>${D[day].w?`<div class="warn">${D[day].w}</div>`:'<br>'}${stopH(day)}<div class="row"><button data-open="stop">જગ્યા ઉમેરો</button><a class="btn" target="_blank" rel="noopener" href="${esc(wa(dayTxt(day)))}">WhatsApp પર મોકલો</a></div>`);
+ h('day',`<h3 style="font-size:23px">${D[day].c}</h3>${D[day].w?`<div class="warn">${D[day].w}</div>`:'<br>'}${stopH(day)}<div class="row"><button data-open="stop">જગ્યા ઉમેરો</button><a class="btn" target="_blank" rel="noopener" href="${esc(wa(dayTxt(day)))}">WhatsApp પર મોકલો</a></div>${goH(day)}`);
  h('owe',n.owe.length?n.owe.map(([f,t,m])=>`<div class="owe row sp"><p>${who(f)} → ${who(t)}<br><b class="num">${rs(m)}</b></p>${me==='v'||me===f||me===t?`<button data-pay="${f},${t},${m}">આપી દીધા</button>`:''}</div>`).join(''):emp(n.tot?'કોઈએ કોઈને આપવાના નથી.':'ખર્ચ નાખશો એટલે અહીં દેખાશે.'));
  h('bal',K.map(k=>`<div class="row sp"><div><b>${C[k]}</b><p class="mut">ખર્ચ કર્યો ${rs(n.paid[k])}</p></div><b class="num ${n.net[k]>=1?'plus':n.net[k]<=-1?'minus':''}">${Math.abs(n.net[k])<1?'સરખો':n.net[k]>0?'લેવાના '+rs(n.net[k]):'આપવાના '+rs(n.net[k])}</b></div>`).join(''));
  const cs=Object.entries(n.cat).sort((a,b)=>b[1]-a[1]);$('catw').hidden=!cs.length;
