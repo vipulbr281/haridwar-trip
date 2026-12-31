@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8">
+<title>હરિદ્વાર ટ્રીપ</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#8a1538">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700&family=Hind+Vadodara:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b12);--ink:light-dark(#33101c,#fbeae3);--mut:light-dark(#76525c,#cfa9ac);--line:light-dark(#efd9d2,#4a2430);--soft:light-dark(#fff0e6,#32141f);--main:light-dark(#8a1538,#ffb59a);--on:light-dark(#fff,#3a0a19);--acc:#f6a21b;--ok:light-dark(#0b6b6b,#6fd3cb);--bad:light-dark(#b3261e,#ff9c8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Vadodara","Noto Sans Gujarati",sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,h3,.big{font-family:"Baloo Bhai 2","Noto Sans Gujarati",sans-serif;line-height:1.15;margin:0}
+h2{font-size:26px}h3{font-size:19px}p{margin:0}a{color:var(--main)}
+main{max-width:820px;margin:auto}.pad{padding:22px 16px 0}
+button,.btn{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;border:0;border-radius:12px;padding:10px 16px;background:var(--soft);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px}
+.pri{background:var(--main);color:var(--on)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.mut{color:var(--mut);font-size:14px}
+.list>*{border-bottom:1px solid var(--line);padding:13px 0}.grow{flex:1 1 0}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>#sync{position:sticky;top:0;z-index:6;background:#f6a21b;color:#33101c;font-weight:600;text-align:center;padding:9px 14px}</style>
+<p id="sync" role="status" hidden></p>
+<main>
+<p id="note" class="pad mut" role="status" hidden></p>
+<section id="v-home">
+<style>
+.hero{position:relative;background:#ffc58f;color:#4a0b20;overflow:hidden;height:clamp(350px,56vw,440px)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}.hero div{position:relative;padding:20px 16px}
+.hero h1{font-size:34px}.big{font-weight:700}.hero .big{font-size:60px;line-height:1;margin-top:8px}
+@media(max-width:600px){.hero{height:400px;background:#ffd9a8}.hero svg{top:auto;height:290px}}
+.tot{background:var(--main);color:var(--on);border-radius:16px;padding:18px}.tot .big{font-size:42px}.tot .mut{color:inherit}
+.tick{display:flex;gap:12px;align-items:flex-start;width:100%;background:none;text-align:start;justify-content:flex-start;padding:12px 0;border-radius:0;font-weight:500;line-height:1.45}
+.tick i{flex:none;width:26px;height:26px;border:2px solid var(--main);border-radius:8px;display:grid;place-items:center}
+.tick[aria-pressed=true] i{background:var(--main)}.tick[aria-pressed=true] i::after{content:"";width:6px;height:12px;border:solid var(--on);border-width:0 3px 3px 0;transform:rotate(42deg) translate(-1px,-1px)}
+.tick[aria-pressed=true] span{color:var(--mut)}.tick small{display:block;color:var(--mut);font-size:14px}
+</style>
+<div class="hero">
+<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#ffd9a8"/><stop offset="1" stop-color="#f4805a"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#1b8582"/><stop offset="1" stop-color="#0a4a54"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h800v330H0z"/><circle cx="520" cy="215" r="52" fill="#fff0c9"/>
+<path fill="#e9906f" d="M0 250q110-80 210-30t190-20 180 10 220-30v150H0z"/>
+<g fill="#a92c46"><path d="M250 330v-60q4-70 34-110q30 40 34 110v60zM325 330v-44q3-44 22-70q19 26 22 70v44zM199 330v-44q3-44 22-70q19 26 22 70v44z"/><path d="M590 330V190h-6l26-34 26 34h-6v140z"/></g>
+<g fill="#7a1531"><path d="M284 160q30 40 34 110v60h-34zM347 216q19 26 22 70v44h-22zM221 216q19 26 22 70v44h-22zM610 156l26 34h-6v140h-20z"/></g>
+<circle cx="610" cy="214" r="13" fill="#ffe9bd"/><path d="M610 206v8l6 4" stroke="#7a1531" stroke-width="2.5" fill="none"/>
+<g stroke="#7a1531" stroke-width="3"><path d="M284 160v-28M347 216v-20M221 216v-20"/></g><path fill="#f6a21b" d="M285 132l24 8-24 9zM348 196l15 5-15 6zM222 196l15 5-15 6z"/>
+<path fill="#ffe0b5" d="M272 330v-28q12-18 24 0v28z"/>
+<path fill="#c8553f" d="M0 318h800v12H0z"/><path fill="#b3443c" d="M0 330h800v12H0z"/><path fill="#97333a" d="M0 342h800v12H0z"/>
+<path fill="url(#w)" d="M0 354h800v86H0z"/><g fill="#ffcf86" opacity=".55"><path d="M480 362h80v4h-80zM495 374h50v4h-50zM470 392h96v4h-96zM505 412h34v4h-34z"/></g>
+<g id="diyas"></g></svg>
+<div><h1>હરિદ્વાર ટ્રીપ</h1><p id="route"></p><p class="big" id="cd"></p><p id="cdt"></p></div></div>
+<div class="pad" id="today"></div>
+<div class="pad"><div class="tot"><div class="row sp"><div><p>કુલ ખર્ચ</p><p class="big num" id="htot">…</p></div><button data-open="exp" style="background:#f6a21b;color:#33101c">ખર્ચ નાખો</button></div><p class="mut" id="hset"></p></div></div>
+<div class="pad"><h2>બુકિંગની યાદી</h2><p class="mut">બુક થઈ જાય એટલે ટિક કરો</p><div class="list" id="todo"></div></div>
+<div class="pad"><h2>ભીડમાં છૂટા પડો તો</h2><p id="meet" style="margin:6px 0 10px"></p><button data-open="meet">મળવાની જગ્યા બદલો</button></div>
+</section>
+
+<section id="v-plan" class="pad" hidden>
+<style>
+.days{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none}.days button{flex:none;flex-direction:column;gap:0;min-width:64px}.days b{font-size:20px}.days [aria-current=true]{background:var(--main);color:var(--on)}
+.stop{display:grid;grid-template-columns:16px 1fr;gap:0 14px}.stop>i{background:var(--line);width:3px;margin:auto;height:100%;position:relative}.stop>i::after{content:"";position:absolute;top:8px;left:-6px;width:15px;height:15px;border-radius:50%;background:var(--acc)}.stop>div{padding-bottom:20px}
+.warn{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0}
+</style>
+<h2>દિવસવાર પ્લાન</h2><nav class="days" id="days" aria-label="દિવસ"></nav><div id="day"></div></section>
+
+<section id="v-money" class="pad" hidden>
+<style>.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}.owe{background:var(--soft);border-radius:14px;padding:14px;margin-top:10px}.owe b{font-size:20px}.sec{margin-top:28px}.plus{color:var(--ok)}.minus{color:var(--bad)}.ex{width:100%;background:none;text-align:start;justify-content:space-between;padding:0;font-weight:500;border-radius:0}</style>
+<div class="tot"><p>આખી ટ્રીપનો કુલ ખર્ચ</p><p class="big num" id="mtot">…</p><p id="mper"></p><div id="mbud"></div></div>
+<div class="row" style="margin-top:12px"><button class="pri grow" data-open="exp">ખર્ચ નાખો</button><button class="grow" data-open="bud">બજેટ</button></div>
+<div class="sec"><h2>કોણે કોને આપવાના</h2><div id="owe"></div></div>
+<div class="sec"><h2>દરેકનો હિસાબ</h2><div class="list" id="bal"></div></div>
+<div class="sec" id="catw"><h2>શેમાં કેટલા ગયા</h2><div id="cats"></div></div>
+<div class="sec"><div class="row sp"><h2>બધા ખર્ચ</h2><a class="btn" id="waexp" target="_blank" rel="noopener">WhatsApp પર મોકલો</a></div><div class="list" id="exps"></div></div></section>
+
+<section id="v-files" class="pad" hidden>
+<style>.tk{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}.pnr{font-size:24px;letter-spacing:.04em}.th{width:76px;height:76px;object-fit:cover;border-radius:10px;background:var(--soft)}</style>
+<div class="row sp"><h2>ટિકિટ અને કાગળ</h2><button class="pri" data-open="doc">ઉમેરો</button></div>
+<div class="warn">અહીં ફક્ત ટિકિટ અને હોટેલ બુકિંગ મૂકો. <b>આધાર કે પાન કાર્ડ ન મૂકો</b>, કારણ કે 4 આંકડાનો PIN એના માટે પૂરતો સુરક્ષિત નથી. એ DigiLocker માં રાખો.</div><div id="docs"></div></section>
+
+<section id="v-more" class="pad" hidden>
+<style>.call{font-size:18px;font-weight:600;white-space:nowrap}</style>
+<div class="row sp warn"><span>તમે: <b id="mine"></b></span><button id="out">બહાર નીકળો</button></div>
+<h2>ઇમરજન્સી નંબર</h2><div class="list" id="sos"></div>
+<div class="sec row sp"><h2>આપણા ફોન નંબર</h2><button class="pri" data-open="con">ઉમેરો</button></div><div class="list" id="cons"></div>
+<div class="sec"><h2>આપણે છ જણ</h2><p class="mut">બ્લડ ગ્રુપ, દવા અને ઘરનો નંબર ભરી રાખો.</p><div class="list" id="ppl"></div></div>
+<div class="sec row sp"><h2>સામાનની યાદી</h2><button class="pri" data-open="item">ઉમેરો</button></div><div class="list" id="pack"></div>
+<div class="sec"><h2>કામની વેબસાઇટ</h2><div class="list" id="links"></div></div></section>
+</main>
+
+<style>
+.tabs{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.tabs button{flex:1 1 0;max-width:150px;flex-direction:column;gap:2px;background:none;font-size:14px;padding:6px 2px;color:var(--mut)}.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.tabs [aria-current=page]{color:var(--main);background:var(--soft)}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:90dvh;overflow:auto;padding:20px}dialog::backdrop{background:#2a0713a8}
+label,fieldset{display:block;margin:14px 0 0;border:0;padding:0;font-weight:600}input:not([type=checkbox]),select,textarea{display:block;width:100%;font-family:inherit;font-size:16px;line-height:1.4;min-height:46px;border:1px solid var(--mut);border-radius:10px;padding:9px 12px;background:var(--bg);color:var(--ink);margin-top:4px}
+#f-amt{font-size:28px;font-weight:600}.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 16px 0 0;font-weight:500}.chk input{width:22px;height:22px;accent-color:var(--main)}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#33101c;color:#fff;border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:12px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}#toast button{background:#f6a21b;color:#33101c}
+#view img{width:100%;border-radius:10px;margin-top:12px;background:#fff}
+</style>
+<style>#login{position:fixed;inset:0;z-index:20;background:linear-gradient(#ffd9a8,#f4805a);color:#4a0b20;overflow:auto;padding:36px 20px}#login form{max-width:400px;margin:auto}#login h1{font-size:38px}#names{display:grid;gap:10px;margin:22px 0}#names button{background:#fff;color:#4a0b20;font-size:20px;min-height:56px}#names [aria-pressed=true]{background:#8a1538;color:#fff}#login #pin{background:#fff;color:#4a0b20;font-size:30px;text-align:center;letter-spacing:.4em;-webkit-text-security:disc}#lgo{width:100%;margin-top:16px;background:#8a1538;color:#fff;min-height:54px;font-size:19px}#lerr{min-height:28px;margin-top:10px;font-weight:600}</style>
+<div id="login"><form id="lf"><h1>હરિદ્વાર ટ્રીપ</h1><p>તમારું નામ દબાવો અને PIN નાખો.</p><div id="names"></div><label for="pin">4 આંકડાનો PIN<input id="pin" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label><p id="lerr" role="alert"></p><button id="lgo">ખોલો</button></form></div>
+<nav class="tabs" id="tabs" aria-label="મુખ્ય"></nav>
+<dialog id="dlg" aria-labelledby="dt"><form id="frm" novalidate><h2 id="dt"></h2><div id="flds"></div><p id="ferr" class="minus" role="alert"></p><div class="row" style="margin-top:18px"><button class="pri grow" id="fsave">સેવ કરો</button><button type="button" id="fx">બંધ કરો</button><button type="button" id="fdel" class="minus">કાઢી નાખો</button></div></form></dialog>
+<dialog id="view"><div class="row sp"><h3 id="vt"></h3><button id="vx">બંધ કરો</button></div><div id="vb"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>પાછું લાવો</button></div>
+
+<script>
+/* the page is public and holds no trip details; the Google Sheet script checks the PIN and sends them */
+const API='https://script.google.com/macros/s/AKfycbyRHVisI3YqzE7ERfZv_WJh9TxK2vMTIkCxNscvxnEpGBinrHSin6ydgLh62CYoK7McwQ/exec';
+const google={script:{get run(){let ok,no;const q={withSuccessHandler:f=>(ok=f,q),withFailureHandler:f=>(no=f,q),api:(n,t,a)=>{fetch(API,{method:'POST',body:JSON.stringify({n,t,a})}).then(r=>r.text()).then(x=>{JSON.parse(x);return x}).then(ok,no)}};return q}}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<script>
+{
+const H='https:/'+'/';
+let me='';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const C={v:'વિપુલભાઈ',s:'સુરેશભાઈ',j:'જેન્તીભાઈ'},K=Object.keys(C),who=k=>C[k]||'?';
+const CAT={khavanu:'ખાવાનું',train:'ટ્રેન',rokan:'રોકાણ',gadi:'ગાડી-રિક્ષા',darshan:'દર્શન-ટિકિટ',shop:'શોપિંગ',biju:'બીજું'};
+const DC={ticket:'ટિકિટ',hotel:'હોટેલ-ધર્મશાળા',biju:'બીજું'};
+let P=[];
+const WD=['રવિ','સોમ','મંગળ','બુધ','ગુરુ','શુક્ર','શનિ'],MN=['જાન્યુ','ફેબ્રુ','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટે','ઑક્ટો','નવે','ડિસે'];
+/* stop: [time, name, map search, note] */
+let D=[];
+/* booking tasks: [id, text, due yyyy-mm-dd, hint] */
+let T=[],Y=2000,M=0;
+const dt=d=>new Date(Y,M,d);
+const PK=[['k-id','અસલ આધાર કાર્ડ, દરેકનું'],['k-tick','ટિકિટના સ્ક્રીનશૉટ દરેકના ફોનમાં'],['k-med','રોજની દવા, 10 દિવસની'],['k-first','તાવ, પેટ, દુખાવાની દવા અને ORS'],['k-warm','સ્વેટર કે શાલ, સવાર-સાંજ માટે'],['k-snan','સ્નાનનાં કપડાં અને ટુવાલ'],['k-shoe','ચાલવાના આરામદાયક બૂટ'],['k-pow','પાવર બેંક અને ચાર્જર'],['k-lock','સામાનની સાંકળ અને તાળું'],['k-jal','ગંગાજળ માટે ખાલી બોટલ'],['k-cash','છૂટા પૈસા'],['k-old','જૂનાં કપડાં, હોળીના રંગ માટે'],['k-cap','ટોપી અને ચશ્માં']];
+const SOS=[['112','કોઈ પણ ઇમરજન્સી','પોલીસ, ફાયર, એમ્બ્યુલન્સ'],['108','એમ્બ્યુલન્સ',''],['139','રેલવે હેલ્પલાઇન','ટ્રેનમાં તકલીફ કે ટ્રેનની માહિતી'],['1364','ઉત્તરાખંડ પ્રવાસી હેલ્પલાઇન','હરિદ્વાર, ઋષિકેશ'],['1363','ભારત પ્રવાસી હેલ્પલાઇન','દિલ્હી, મથુરા, આગ્રા'],['1091','મહિલા હેલ્પલાઇન','']];
+const LK=[[H+'www.irctc.co.in','IRCTC','ટ્રેન ટિકિટ'],[H+'www.indianrail.gov.in','ભારતીય રેલ','PNR સ્ટેટસ'],[H+'haridwarkumbh.uk.gov.in','હરિદ્વાર કુંભ','સ્નાન તારીખ અને નકશો'],[H+'www.digilocker.gov.in','DigiLocker','અસલ ગણાય તેવાં ડિજિટલ કાગળ']];
+const TB=[['home','હોમ','M4 11l8-7 8 7v9H4zM10 20v-6h4v6'],['plan','પ્લાન','M12 21s7-6.5 7-11.5a7 7 0 10-14 0C5 14.500 12 21 12 21zM12 7.500v4.500M9.800 9.700h4.400'],['money','ખર્ચ','M7 5h10M7 9h10M7 5c8 0 8 8 0 8l8 7'],['files','કાગળ','M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6'],['more','વધુ','M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z']];
+
+const S={exp:{},docs:{},con:{},ppl:{},tick:{},item:{},stop:{},set:{}},COL=Object.keys(S);
+let db=null,assets=null,ready=false,tab='home',day=0,form=null,undoT,armed=false,busy=false;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),now=()=>iso(new Date());
+const pd=s=>{const[a,b,c]=String(s||'').split('-').map(Number);return new Date(a,b-1,c)},fd=s=>{const d=pd(s);return isNaN(d)?'':d.getDate()+' '+MN[d.getMonth()]+', '+WD[d.getDay()]};
+const rs=q=>{const p=Math.round(q);return'₹'+(Math.abs(p)/100).toLocaleString('en-IN',{minimumFractionDigits:p%100?2:0,maximumFractionDigits:2})};
+const rows=k=>Object.entries(S[k]).map(([id,x])=>({id,...x}));
+const map=q=>q?`<a class="btn" target="_blank" rel="noopener" href="${H}www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}">નકશો</a>`:'';
+const wa=t=>H+'wa.me/?text='+encodeURIComponent(t);
+const tel=n=>`<a class="btn call" target="_top" href="tel:${esc(String(n).replace(/[^\d+]/g,''))}">${esc(n)}</a>`;
+const h=(id,s)=>{const e=$(id);if(e.dataset.h!==s){e.dataset.h=s;e.innerHTML=s}};
+function calc(){const paid={v:0,s:0,j:0},net={v:0,s:0,j:0},cat={};let tot=0;
+ for(const x of rows('exp')){const a=Math.round(+x.amt)||0;if(!C[x.who])continue;
+  if(x.k==='pay'){if(C[x.to]){net[x.who]+=a;net[x.to]-=a}continue}
+  const sp=(Array.isArray(x.split)?x.split:K).filter(k=>C[k]);if(!sp.length)continue;
+  tot+=a;paid[x.who]+=a;net[x.who]+=a;cat[x.cat]=(cat[x.cat]||0)+a;sp.forEach(k=>net[k]-=a/sp.length)}
+ const n={...net},owe=[];for(;;){const f=K.reduce((a,b)=>n[b]<n[a]?b:a),t=K.reduce((a,b)=>n[b]>n[a]?b:a),m=Math.min(-n[f],n[t]);if(m<1)break;owe.push([f,t,Math.round(m)]);n[f]+=m;n[t]-=m}
+ return{paid,net,cat,tot,owe}}
+const tick=(id,t,s,x)=>`<div class="row"><button class="tick grow" data-tick="${esc(id)}" aria-pressed="${!!S.tick[id]?.done}"><i></i><span>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</span></button>${x||''}</div>`;
+const emp=t=>`<p class="mut">${ready?t:'લોડ થાય છે…'}</p>`;
+function stops(i){const a=D[i].s.map(([t,n,q,m])=>({t,n,q,m}));rows('stop').filter(x=>+x.day===i).sort((a,b)=>a.at-b.at).forEach(x=>a.push({t:x.time,n:x.name,q:x.q,m:x.note,id:x.id}));return a}
+const dayTxt=i=>`*${D[i].d} ${MN[M]}, ${WD[dt(D[i].d).getDay()]}: ${D[i].c}*\n`+stops(i).map(s=>`• ${s.t?s.t+' ':''}${s.n}${s.m?' ('+s.m+')':''}`).join('\n')+(D[i].w?'\n⚠️ '+D[i].w:'');
+const stopH=i=>stops(i).map(s=>`<div class="stop"><i></i><div><div class="row"><div class="grow"><p class="mut">${esc(s.t)}</p><h3>${esc(s.n)}</h3><p>${esc(s.m)}</p></div>${map(s.q)}${s.id?`<button data-open="stop" data-id="${esc(s.id)}">બદલો</button>`:''}</div></div></div>`).join('');
+function draw(){
+ const n=calc(),t0=pd(now()),diff=Math.round((dt(D[0].d)-t0)/864e5),cur=diff<=0&&diff>-D.length?-diff:-1;
+ $('cd').textContent=diff>0?diff+' દિવસ':cur>=0?'દિવસ '+(cur+1):'જય ગંગે';$('cdt').textContent=diff>0?'ટ્રીપ શરૂ થવામાં બાકી':cur>=0?D[cur].c:'ટ્રીપ પૂરી થઈ';
+ h('today',cur>=0?`<h2>આજનો પ્લાન</h2>${D[cur].w?`<div class="warn">${D[cur].w}</div>`:''}${stopH(cur)}`:'');
+ const T1=ready?rs(n.tot):'…';$('htot').textContent=$('mtot').textContent=T1;
+ $('hset').textContent=!ready?'':n.owe.length?n.owe.map(([f,t,m])=>`${who(f)} ${who(t)}ને ${rs(m)} આપે`).join(' · '):n.tot?'બધાનો હિસાબ સરખો છે':'હજી કોઈ ખર્ચ નાખ્યો નથી';
+ $('mper').textContent=ready&&n.tot?'સરેરાશ એક કપલના '+rs(Math.round(n.tot/3)):'';
+ const b=+S.set.money?.budget||0;h('mbud',b?`<p>બજેટ ${rs(b)}, ${n.tot>b?rs(n.tot-b)+' વધારે':rs(b-n.tot)+' બાકી'}</p><div class="bar"><i style="width:${Math.min(100,n.tot/b*100)}%"></i></div>`:'');
+ const td=T.filter(x=>!S.tick[x[0]]?.done),dn=T.filter(x=>S.tick[x[0]]?.done);
+ h('todo',[...td,...dn].map(x=>tick(x[0],x[1],fd(x[2])+(x[3]?' · '+x[3]:''))).join(''));
+ $('meet').textContent=S.set.meet?.text||'હજી નક્કી નથી. હરિદ્વાર પહોંચીને એક જગ્યા નક્કી કરી અહીં લખી દો.';
+ h('days',D.map((x,i)=>`<button data-day="${i}" aria-current="${i===day}"><b>${x.d}</b><span>${WD[dt(x.d).getDay()]}</span></button>`).join(''));
+ h('day',`<h3 style="font-size:23px">${D[day].c}</h3>${D[day].w?`<div class="warn">${D[day].w}</div>`:'<br>'}${stopH(day)}<div class="row"><button data-open="stop">જગ્યા ઉમેરો</button><a class="btn" target="_blank" rel="noopener" href="${esc(wa(dayTxt(day)))}">WhatsApp પર મોકલો</a></div>`);
+ h('owe',n.owe.length?n.owe.map(([f,t,m])=>`<div class="owe row sp"><p>${who(f)} → ${who(t)}<br><b class="num">${rs(m)}</b></p>${me==='v'||me===f||me===t?`<button data-pay="${f},${t},${m}">આપી દીધા</button>`:''}</div>`).join(''):emp(n.tot?'કોઈએ કોઈને આપવાના નથી.':'ખર્ચ નાખશો એટલે અહીં દેખાશે.'));
+ h('bal',K.map(k=>`<div class="row sp"><div><b>${C[k]}</b><p class="mut">ખર્ચ કર્યો ${rs(n.paid[k])}</p></div><b class="num ${n.net[k]>=1?'plus':n.net[k]<=-1?'minus':''}">${Math.abs(n.net[k])<1?'સરખો':n.net[k]>0?'લેવાના '+rs(n.net[k]):'આપવાના '+rs(n.net[k])}</b></div>`).join(''));
+ const cs=Object.entries(n.cat).sort((a,b)=>b[1]-a[1]);$('catw').hidden=!cs.length;
+ h('cats',cs.map(([k,v])=>`<div style="margin-top:12px"><div class="row sp"><span>${CAT[k]||'બીજું'}</span><b class="num">${rs(v)}</b></div><div class="bar"><i style="width:${v/cs[0][1]*100}%"></i></div></div>`).join(''));
+ const ex=rows('exp').sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.at-a.at);
+ h('exps',ex.map(x=>`<div><button class="ex" data-open="${x.k==='pay'?'pay':'exp'}" data-id="${esc(x.id)}"><span class="grow"><b>${x.k==='pay'?who(x.who)+' એ '+who(x.to)+'ને આપ્યા':esc(x.what||CAT[x.cat]||'ખર્ચ')}</b><br><span class="mut">${x.k==='pay'?'હિસાબ ચૂકવ્યો':who(x.who)+' · '+(CAT[x.cat]||'')}, ${fd(x.date)}${x.k!=='pay'&&x.split?.length<3?' · ભાગ: '+x.split.map(who).join(', '):''}</span></span><span style="text-align:right"><b class="num">${rs(+x.amt||0)}</b>${me==="v"||x.who===me||x.to===me?`<br><span style="font-size:14px;text-decoration:underline;color:var(--main)">બદલો</span>`:""}</span></button></div>`).join('')||emp('હજી કોઈ ખર્ચ નથી.'));
+ $('waexp').href=wa(`*હરિદ્વાર ટ્રીપ ખર્ચ*\nકુલ: ${rs(n.tot)}\n`+K.map(k=>`${C[k]}: ${rs(n.paid[k])}`).join('\n')+'\n\n'+(n.owe.map(([f,t,m])=>`${who(f)} → ${who(t)}: ${rs(m)}`).join('\n')||'હિસાબ સરખો છે'));
+ const ds=rows('docs').sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')||a.at-b.at);
+ h('docs',Object.entries(DC).map(([k,l])=>{const a=ds.filter(x=>(DC[x.cat]?x.cat:'biju')===k);return a.length||k!=='biju'?`<div class="sec"><h3>${l}</h3>${a.map(x=>{const f=(x.files||[]).filter(f=>/^[\w.-]+$/.test(f.id));return`<div class="tk"><div class="row sp"><div class="grow"><b>${esc(x.title)}</b><p class="mut">${[x.owner==='all'?'બધા':(P.find(p=>p[0]===x.owner)||[])[1],x.date&&fd(x.date),x.time].filter(Boolean).map(esc).join(' · ')}</p></div><button data-open="doc" data-id="${esc(x.id)}">બદલો</button></div>${x.ref?`<div class="row sp"><span class="pnr num">${esc(x.ref)}</span><button data-copy="${esc(x.ref)}">કૉપિ</button></div>`:''}${x.note?`<p style="white-space:pre-line">${esc(x.note)}</p>`:''}<div class="row" style="margin-top:8px">${f.map((f,i)=>`<button data-view="${esc(x.id)}" data-i="${i}">${/^image/.test(f.type)?'ફોટો જુઓ':'PDF જુઓ'}</button>`).join('')}</div></div>`}).join('')||emp('હજી કંઈ મૂક્યું નથી.')}</div>`:''}).join(''));
+ h('sos',SOS.map(x=>`<div class="row sp"><div class="grow"><b>${x[1]}</b><p class="mut">${x[2]}</p></div>${tel(x[0])}</div>`).join(''));
+ h('cons',rows('con').sort((a,b)=>a.at-b.at).map(x=>`<div class="row sp"><div class="grow"><b>${esc(x.name)}</b><p class="mut">${esc(x.note)}</p></div>${x.phone?tel(x.phone):''}${map(x.q)}<button data-open="con" data-id="${esc(x.id)}">બદલો</button></div>`).join('')||emp('ધર્મશાળા, હોટેલ અને ડ્રાઇવરના નંબર અહીં ઉમેરો.'));
+ h('ppl',P.map(([id,nm,ag])=>{const x=S.ppl[id]||{};return`<div class="row sp"><div class="grow"><b>${nm}</b>, ${ag}<p class="mut">બ્લડ ગ્રુપ: ${esc(x.blood||'બાકી')} · દવા/એલર્જી: ${esc(x.med||'બાકી')}${x.ice?' · ઘરે: '+esc(x.ice):''}</p></div>${x.phone?tel(x.phone):''}<button data-open="ppl" data-id="${id}">ભરો</button></div>`}).join(''));
+ h('pack',PK.map(x=>tick(x[0],x[1])).join('')+rows('item').sort((a,b)=>a.at-b.at).map(x=>tick(x.id,x.text,'',`<button data-open="item" data-id="${esc(x.id)}">બદલો</button>`)).join(''));
+ h('links',LK.map(x=>`<div class="row sp"><div class="grow"><b>${x[1]}</b><p class="mut">${x[2]}</p></div><a class="btn" target="_blank" rel="noopener" href="${x[0]}">ખોલો</a></div>`).join(''));
+}
+function go(t,push){if(!TB.some(x=>x[0]===t))t='home';tab=t;TB.forEach(([k])=>$('v-'+k).hidden=k!==t);[...$('tabs').children].forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(push){try{history.replaceState(null,'','#'+t)}catch{}scrollTo(0,0)}}
+function toast(m,undo){const e=$('toast'),b=e.lastElementChild;e.firstElementChild.textContent=m;b.hidden=!undo;b.onclick=()=>{e.hidden=true;undo()};e.hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>e.hidden=true,undo?8000:3500)}
+const emsg=e=>e?.m||(e?.code==='quota_exceeded'?'જગ્યા ભરાઈ ગઈ છે. જૂની ફાઇલ કાઢો.':e?.code==='invalid_argument'?'તમને બદલવાની પરવાનગી નથી. શેર કરનારને Editor બનાવવા કહો.':'સેવ ન થયું. ઇન્ટરનેટ જોઈને ફરી કરો.');
+const need=()=>{if(db&&ready)return true;toast('ડેટા હજી જોડાયો નથી. થોડી વારમાં ફરી કરો.')};
+async function put(c,id,x){await db.doc(c+'/'+id).set(x);S[c][id]=x;draw()}
+async function del(c,id){await db.doc(c+'/'+id).delete();delete S[c][id];draw()}
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+/* forms: field = [id,label,type,options] */
+const cp=Object.entries(C),F={
+ exp:['ખર્ચ',[['amt','કેટલા રૂપિયા','amt'],['who','કોણે આપ્યા','sel',cp],['what','શેના માટે','text'],['cat','પ્રકાર','sel',Object.entries(CAT)],['date','તારીખ','date'],['split','કોની વચ્ચે ભાગ પાડવો','chk',cp]]],
+ pay:['હિસાબ ચૂકવ્યો',[['amt','કેટલા રૂપિયા','amt'],['who','કોણે આપ્યા','sel',cp],['to','કોને આપ્યા','sel',cp],['date','તારીખ','date']]],
+ doc:['ટિકિટ કે કાગળ',[['cat','પ્રકાર','sel',Object.entries(DC)],['title','નામ','text'],['owner','કોનું','sel',[['all','બધાનું'],...P.map(p=>[p[0],p[1]])]],['ref','PNR કે બુકિંગ નંબર','text'],['date','તારીખ','date'],['time','સમય','time'],['note','કોચ, સીટ કે નોંધ','area'],['files','ફોટો, સ્ક્રીનશૉટ કે PDF','file']]],
+ con:['ફોન નંબર',[['name','નામ','text'],['phone','ફોન નંબર','tel'],['q','સરનામું, નકશા માટે','text'],['note','નોંધ','text']]],
+ ppl:['વ્યક્તિની વિગત',[['phone','મોબાઇલ','tel'],['blood','બ્લડ ગ્રુપ','sel',['','A+','A-','B+','B-','AB+','AB-','O+','O-'].map(x=>[x,x||'ખબર નથી'])],['med','દવા કે એલર્જી','area'],['ice','ઘરે કોને ફોન કરવો','text']]],
+ item:['સામાન',[['text','શું લેવાનું છે','text']]],
+ stop:['જગ્યા',[['name','જગ્યાનું નામ','text'],['time','ક્યારે','text'],['q','સરનામું, નકશા માટે','text'],['note','નોંધ','text']]],
+ meet:['મળવાની જગ્યા',[['text','છૂટા પડીએ તો ક્યાં મળવું','area']]],
+ bud:['ટ્રીપનું બજેટ',[['amt','કુલ બજેટ, ત્રણેય કપલનું','amt']]]};
+function vals(){const o={};for(const[f,,t]of F[form.k][1])if(t==='chk')o[f]=K.filter(k=>$('f-'+f+'-'+k).checked);else if(t!=='file')o[f]=$('f-'+f).value.trim();return o}
+function open(k,id,v){const[t,fs]=F[k],col=k==='pay'?'exp':k,cur=k==='meet'?S.set.meet:k==='bud'?{amt:S.set.money?.budget}:id?S[col==='doc'?'docs':col]?.[id]:null;
+ 
+ const x=v||(cur?{...cur,amt:cur.amt?cur.amt/100:''}:{who:me,date:k==='exp'||k==='pay'?now():'',split:K,cat:k==='exp'?'khavanu':'ticket',owner:'all'});
+ if(cur&&(k==='exp'||k==='pay')&&me!=='v'&&cur.who!==me&&cur.to!==me)return toast('આ '+who(cur.who)+'નો ખર્ચ છે. એ જ બદલી શકે.');
+ form={k,id,day};armed=false;$('dt').textContent=k==='ppl'?P.find(p=>p[0]===id)[1]:t;$('ferr').textContent='';
+ $('flds').innerHTML=fs.map(([f,l,ty,o])=>{const i='f-'+f,val=esc(x[f]??'');
+  if(ty==='chk')return`<fieldset><legend>${l}</legend>${o.map(([a,b])=>`<label class="chk"><input type="checkbox" id="${i}-${a}" ${(x[f]||K).includes(a)?'checked':''}>${b}</label>`).join('')}</fieldset>`;
+  return`<label for="${i}">${l}${ty==='sel'?`<select id="${i}">${(k==='exp'&&f==='who'&&me!=='v'?o.filter(q=>q[0]===me):o).map(([a,b])=>`<option value="${a}" ${a===x[f]?'selected':''}>${b}</option>`).join('')}</select>`:ty==='area'?`<textarea id="${i}" rows="3">${val}</textarea>`:ty==='file'?`<input id="${i}" type="file" multiple accept="image/*,application/pdf">`:`<input id="${i}" type="${ty==='amt'?'text':ty}" ${ty==='amt'?'inputmode="decimal"':''} value="${val}" autocomplete="off">`}</label>`}).join('');
+ $('fdel').hidden=!(id&&cur&&k!=='ppl');$('fdel').textContent='કાઢી નાખો';if(!$('dlg').open)$('dlg').showModal();if(k==='exp'&&!id)$('f-amt').focus()}
+async function shrink(f){if(!/^image[/]/.test(f.type)||/gif|svg/.test(f.type)||f.size<2e5&&/jpeg|png|webp/.test(f.type))return f;try{const b=await createImageBitmap(f),s=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(z=>r(z||f),'image/jpeg',.8))}catch{return f}}
+$('frm').onsubmit=async e=>{e.preventDefault();if(busy||!need())return;const{k,id}=form,x=vals(),err=m=>$('ferr').textContent=m;
+ if('amt'in x){const a=+x.amt.replace(/[₹,\s]/g,'');if(!(a>0)||a>1e8)return err('સાચી રકમ લખો.');x.amt=Math.round(a*100)}
+ if(k==='exp'&&!x.split.length)return err('ઓછામાં ઓછું એક નામ પસંદ કરો.');if(k==='pay'&&x.who===x.to)return err('બે અલગ નામ પસંદ કરો.');if(k==='pay'&&me!=='v'&&x.who!==me&&x.to!==me)return err('આમાં તમારું નામ હોવું જોઈએ.');
+ for(const f of['title','name','text'])if(f in x&&!x[f]&&k!=='meet')return err('નામ લખો.');
+ if((k==='exp'||k==='pay')&&!x.date)x.date=now();
+ busy=true;$('fsave').disabled=true;$('fsave').textContent='સેવ થાય છે…';const made=[];
+ try{
+  if(k==='meet')await put('set','meet',{text:x.text});
+  else if(k==='bud')await put('set','money',{budget:x.amt});
+  else{const col=k==='pay'?'exp':k==='doc'?'docs':k,old=id?S[col][id]:null;x.at=old?.at||Date.now();
+   if(k==='exp'||k==='pay')x.k=k;if(k==='stop')x.day=old?.day??form.day;
+   
+   if(k==='doc'){x.files=[...(old?.files||[])];const fl=[...$('f-files').files];if(fl.length&&!assets)throw{m:'ફરી લોગિન કરો.'};
+    for(const f of fl){const b=await shrink(f);let r;try{r=await assets.upload(b)}catch(e){throw{m:e?.m||'ફાઇલ ચઢી નહીં.'}}made.push(r.id);x.files.push({id:r.id,type:r.contentType||b.type})}}
+   await put(col,id||nid(),x)}
+  form=null;$('dlg').close();toast(net.pending()?'ફોનમાં સેવ થયું. ઇન્ટરનેટ આવે એટલે મોકલાશે.':'સેવ થઈ ગયું')
+ }catch(e){for(const i of made)assets.delete(i).catch(()=>{});err(e?.m||emsg(e))}
+ busy=false;$('fsave').disabled=false;$('fsave').textContent='સેવ કરો'};
+$('fdel').onclick=async()=>{if(busy||!need())return;const{k,id}=form,col=k==='pay'?'exp':k==='doc'?'docs':k,old=S[col][id];
+ if(k==='doc'&&!armed){armed=true;$('fdel').textContent='હા, કાયમ માટે કાઢો';return}
+ busy=true;try{if(k==='doc')for(const f of old.files||[])if(assets)await assets.delete(f.id);await del(col,id);form=null;$('dlg').close();toast('કાઢી નાખ્યું',k==='doc'?null:()=>put(col,id,old).catch(e=>toast(emsg(e))))}catch(e){$('ferr').textContent=emsg(e)}busy=false};
+$('fx').onclick=()=>{if(!busy)$('dlg').close()};$('dlg').oncancel=e=>{if(busy)e.preventDefault()};$('dlg').onclose=()=>{form=null};$('vx').onclick=()=>$('view').close();
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab)go(d.tab,1);else if(d.day){day=+d.day;draw()}
+ else if(d.open)open(d.open,d.id);
+ else if(d.pay){const[a,t,m]=d.pay.split(',');open('pay',null,{who:a,to:t,amt:m/100,date:now()})}
+ else if(d.copy){try{await navigator.clipboard.writeText(d.copy);toast('કૉપિ થઈ ગયું')}catch{toast('કૉપિ ન થયું. નંબર દબાવી રાખો.')}}
+ else if(d.view){const x=S.docs[d.view],f=x.files.filter(f=>/^[\w.-]+$/.test(f.id))[d.i];$('vt').textContent=x.title;$('vb').textContent='ખૂલે છે…';$('view').showModal();try{const u=await assets.url(f.id);$('vb').innerHTML=/^image/.test(f.type)?`<img alt="${esc(x.title)}" src="${u}">`:`<p style="margin-top:14px"><a class="btn pri" target="_blank" download="ticket.pdf" href="${u}">PDF ખોલો</a></p>`}catch(e){$('vb').textContent=e?.m||'ફાઇલ ખૂલી નહીં.'}}
+ else if(d.tick){if(!need()||b.disabled)return;b.disabled=true;try{await put('tick',d.tick,{done:!S.tick[d.tick]?.done})}catch(e){toast(emsg(e))}b.disabled=false}});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const note=t=>{$('note').textContent=t;$('note').hidden=!t};
+async function start(st){st=st||{};
+ $('diyas').innerHTML=[[90,385,1],[190,412,1.3],[300,378,.8],[395,418,1.4],[455,384,.8],[600,400,1.1],[700,380,.8],[745,420,1.3]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="9" rx="24" ry="4" fill="#ffcf86" opacity=".35"/><path d="M-14 0h28q-3 10-14 10T-14 0z" fill="#8a3a1c"/><path d="M0-17q9 10 0 16q-9-6 0-16z" fill="#ffd34d"/><path d="M0-10q4 5 0 9q-4-4 0-9z" fill="#fff6d0"/></g>`).join('');
+ $('tabs').innerHTML=TB.map(([k,l,p])=>`<button data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</button>`).join('');
+ const df=Math.round((pd(now())-dt(D[0].d))/864e5);day=st.day??(df>0&&df<D.length?df:0);go(st.tab||location.hash.slice(1));draw();
+ if(st.form&&F[st.form.k])open(st.form.k,st.form.id,st.vals),form.day=st.form.day;
+ const tm=setTimeout(()=>note('ઇન્ટરનેટ ધીમું છે. ડેટા હજી આવ્યો નથી.'),10000);
+ assets=net.assets;db=net.db;
+ if(!db){clearTimeout(tm);note('ફરી લોગિન કરો.');return}
+ const got=new Set;
+ for(const c of COL)db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());S[c]=o;if(!s.metadata.fromCache)got.add(c);if(got.size===COL.length&&!ready){ready=true;clearTimeout(tm);note('')}draw()},()=>{clearTimeout(tm);note('ડેટા સાથેનું જોડાણ તૂટ્યું. પેજ ફરી ખોલો.')});
+ setInterval(draw,6e5)}
+/* server link: every call carries the login token, and the server checks it */
+const net=(()=>{let tok='',v=-1,L={},data={},q=[],w=0,t=null,busyQ=false,off=false;
+ const get=k=>{try{return localStorage.getItem(k)||''}catch{return''}},put=(k,x)=>{try{x?localStorage.setItem(k,x):localStorage.removeItem(k)}catch{}};
+ tok=get('trip-token');try{q=JSON.parse(get('trip-queue')||'[]')}catch{}
+ const keep=x=>{tok=x;put('trip-token',x)};
+ const saveQ=()=>{put('trip-queue',q.length?JSON.stringify(q.map(({c,id,x,by,old})=>({c,id,x,by,old}))):'');show()};
+ let cfg=null;const setC=c=>{if(!c)return;cfg=c;P=c.P;D=c.D;T=c.T;Y=c.y;M=c.m;$('route').textContent=c.route};
+ const saveC=()=>put('trip-cache',JSON.stringify({me,data,cfg}));
+ const mineQ=()=>q.filter(i=>i.by===me);
+ function show(){const n=mineQ().length,e=$('sync');e.hidden=!(n||off);e.textContent=(off?'ઇન્ટરનેટ નથી. ':'')+(n?n+' ફેરફાર ફોનમાં સેવ છે, '+(off?'ઇન્ટરનેટ આવે એટલે મોકલાશે.':'મોકલાય છે…'):'જૂનો ડેટા દેખાય છે. નવો ખર્ચ નાખી શકો છો.')}
+ const NET='ઇન્ટરનેટ નથી. આ કામ માટે ઇન્ટરનેટ જોઈએ.';
+ const call=(n,a,ms)=>new Promise((ok,no)=>{const fail=()=>{off=true;show();no({m:NET,net:1})};if(navigator.onLine===false)return fail();const tm=setTimeout(fail,ms||20000);
+  google.script.run.withSuccessHandler(s=>{clearTimeout(tm);off=false;show();const d=JSON.parse(s);if(d.ok)return ok(d.d);if(d.e==='AUTH'){keep('');lock();return no({m:'ફરી લોગિન કરો.',auth:1})}no({m:d.e,net:d.r})}).withFailureHandler(()=>{clearTimeout(tm);fail()}).api(n,tok,JSON.stringify(a||{}))});
+ const emit=c=>L[c]&&L[c]({docs:Object.entries(data[c]||{}).map(([id,x])=>({id,data:()=>x})),metadata:{fromCache:false}});
+ const lay=(c,id,x)=>{data[c]=data[c]||{};if(x)data[c][id]=x;else delete data[c][id]};
+ async function flush(){if(busyQ||!tok)return;busyQ=true;try{for(let i;i=mineQ()[0];){w++;
+   try{await call('write',{c:i.c,id:i.id,x:i.x});q.splice(q.indexOf(i),1);saveQ();if(i.ok)i.ok()}
+   catch(e){if(e.net||e.auth)break;q.splice(q.indexOf(i),1);saveQ();if(!q.some(j=>j.c===i.c&&j.id===i.id))lay(i.c,i.id,i.old);v=-1;emit(i.c);if(i.no)i.no(e);else toast('એક ફેરફાર સેવ ન થયો: '+e.m)}
+   finally{w++}}}finally{busyQ=false;show()}}
+ async function pull(){const w0=w,d=await call('pull',{v,cfg:!cfg});me=d.me;setC(d.cfg);$('mine').textContent=who(me);if(d.rows&&w===w0){data={};d.rows.forEach(([k,x])=>{const[c,i]=k.split('/');lay(c,i,x)});mineQ().forEach(i=>lay(i.c,i.id,i.x));v=d.v;saveC();COL.forEach(emit)}show()}
+ /* save on the phone first, then send; resolves even with no network */
+ const write=(c,id,x)=>{const i={c,id,x,by:me,old:(data[c]||{})[id]||null};w++;lay(c,id,x);q.push(i);saveQ();saveC();emit(c);
+  const p=new Promise((ok,no)=>{i.ok=ok;i.no=no;setTimeout(()=>{i.ok=i.no=null;ok()},navigator.onLine===false||off?300:7000)});flush();return p};
+ const b64=f=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+ const urls={},sync=()=>{if(tok&&begun)flush().then(pull).catch(()=>{})};
+ addEventListener('online',()=>{off=false;sync()});addEventListener('offline',()=>{off=true;show()});
+ return{has:()=>!!tok,pull,pending:()=>mineQ().length,
+  /* open from the copy on this phone when the network fails */
+  cached(){try{const s=JSON.parse(get('trip-cache'));if(!s.me||!s.cfg)return false;me=s.me;setC(s.cfg);data=s.data;$('mine').textContent=who(me);return true}catch{return false}},
+  async login(k,p){const d=await call('login',{who:k,pin:p});keep(d.token);v=-1},
+  async out(){if(mineQ().length)return toast('પહેલાં ઇન્ટરનેટ ચાલુ કરો. હજી '+mineQ().length+' ફેરફાર મોકલવાના બાકી છે.');try{await call('logout')}catch{}keep('');put('trip-cache','');data={};v=-1;COL.forEach(emit);lock()},
+  poll(){if(!t)t=setInterval(()=>{if(!document.hidden)sync()},25000);sync()},
+  db:{doc:p=>{const[c,i]=p.split('/');return{set:x=>write(c,i,x),delete:()=>write(c,i,null)}},collection:c=>({onSnapshot:f=>{L[c]=f;emit(c)}})},
+  assets:{async upload(f){if(f.size>3e6)throw{m:'ફાઇલ 3 MB થી નાની હોવી જોઈએ.'};const d=await call('fileUp',{type:f.type,b:await b64(f)},90000);return{id:d.id,contentType:d.type}},delete:id=>call('fileDel',{id}),
+   async url(id){if(!urls[id]){const d=await call('fileGet',{id},60000),s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);urls[id]=URL.createObjectURL(new Blob([u],{type:d.type}))}return urls[id]}}}})();
+let pick='',begun=false;
+function lock(){$('login').hidden=false;$('pin').value='';$('lerr').textContent='';document.querySelectorAll('dialog[open]').forEach(d=>d.close())}
+async function enter(){try{await net.pull()}catch(e){if(!e.net||!net.cached())throw e}$('login').hidden=true;if(!begun){begun=true;await start({});net.poll()}else draw()}
+$('names').innerHTML=K.map(k=>`<button type="button" data-who="${k}" aria-pressed="false">${C[k]}</button>`).join('');
+$('names').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.who;[...$('names').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('pin').focus()};
+$('lf').onsubmit=async e=>{e.preventDefault();const p=$('pin').value.trim(),m=t=>$('lerr').textContent=t;if(!pick)return m('પહેલાં તમારું નામ દબાવો.');if(!/^\d{4}$/.test(p))return m('4 આંકડાનો PIN નાખો.');$('lgo').disabled=true;m('જોઈએ છીએ…');try{await net.login(pick,p);await enter()}catch(e){m(e.m||'ફરી કરો.')}$('pin').value='';$('lgo').disabled=false};
+$('out').onclick=()=>net.out();
+if(net.has())enter().catch(e=>{lock();$('lerr').textContent=e.m||''});else lock();
+}
+</script></body></html>
