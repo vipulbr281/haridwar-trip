@@ -60,7 +60,7 @@ button,.btn{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;m
 <section id="v-plan" class="pad" hidden>
 <style>
 .days{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none}.days button{flex:none;flex-direction:column;gap:0;min-width:64px}.days b{font-size:20px}.days [aria-current=true]{background:var(--main);color:var(--on)}
-.stop{display:grid;grid-template-columns:16px 1fr;gap:0 14px}.stop>i{background:var(--line);width:3px;margin:auto;height:100%;position:relative}.stop>i::after{content:"";position:absolute;top:8px;left:-6px;width:15px;height:15px;border-radius:50%;background:var(--acc)}.stop>div{padding-bottom:20px}
+.stop{display:grid;grid-template-columns:16px 1fr;gap:0 14px}.stop>i{background:var(--line);width:3px;margin:auto;height:100%;position:relative}.stop>i::after{content:"";position:absolute;top:8px;left:-6px;width:15px;height:15px;border-radius:50%;background:var(--acc)}.stop>div{padding-bottom:20px}.open{color:var(--ok);font-weight:600}.open b{border:1.5px solid;border-radius:8px;padding:0 7px;margin-right:4px;font-size:14px}
 .metro{margin-top:12px}.ln{border-left:6px solid var(--l);padding:4px 0 6px 12px;margin-top:8px}.lb{display:inline-block;background:var(--l);color:#fff;font-weight:600;font-size:14px;border-radius:6px;padding:2px 10px;margin-bottom:4px}.ln a{display:inline-block;padding:4px 0}
 .warn{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0}
 </style>
@@ -151,14 +151,14 @@ function calc(){const paid={v:0,s:0,j:0},net={v:0,s:0,j:0},cat={};let tot=0;
  return{paid,net,cat,tot,owe}}
 const tick=(id,t,s,x)=>`<div class="row"><button class="tick grow" data-tick="${esc(id)}" aria-pressed="${!!S.tick[id]?.done}"><i></i><span>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</span></button>${x||''}</div>`;
 const emp=t=>`<p class="mut">${ready?t:'લોડ થાય છે…'}</p>`;
-function stops(i){const a=D[i].s.map(([t,n,q,m])=>({t,n,q,m}));rows('stop').filter(x=>+x.day===i).sort((a,b)=>a.at-b.at).forEach(x=>a.push({t:x.time,n:x.name,q:x.q,m:x.note,id:x.id}));return a}
+function stops(i){const a=D[i].s.map(([t,n,q,m,o])=>({t,n,q,m,o}));rows('stop').filter(x=>+x.day===i).sort((a,b)=>a.at-b.at).forEach(x=>a.push({t:x.time,n:x.name,q:x.q,m:x.note,id:x.id}));return a}
 const dayTxt=i=>`*${D[i].d} ${MN[M]}, ${WD[dt(D[i].d).getDay()]}: ${D[i].c}*\n`+stops(i).map(s=>`• ${s.t?s.t+' ':''}${s.n}${s.m?' ('+s.m+')':''}`).join('\n')+(D[i].w?'\n⚠️ '+D[i].w:'');
 const LN={b:['બ્લુ લાઇન','#1f5fbf'],p:['પિંક લાઇન','#c2377f'],y:['યલો લાઇન','#8a6500'],v:['વાયોલેટ લાઇન','#6a3fa0']};
 const st=(g,e)=>`<a target="_blank" rel="noopener" href="${H}www.google.com/maps/search/?api=1&query=${encodeURIComponent(e+' Metro Station Delhi')}"><b>${esc(g)}</b></a> <span class="mut">${esc(e)}</span>`;
 const metroH=m=>m?.length?`<div class="metro"><b>મેટ્રો</b>${m.map(([l,a,ae,z,ze,t],i)=>`<div class="ln" style="--l:${LN[l][1]}"><span class="lb">${LN[l][0]}</span><p>${st(a,ae)}</p><p class="mut">${esc(t)}</p><p>${st(z,ze)} ${i<m.length-1?'<b>અહીં બદલો</b>':'<b>અહીં ઊતરો</b>'}</p></div>`).join('')}</div>`:'';
 const cabH=c=>c?`<div class="row" style="margin-top:10px"><a class="btn" target="_blank" rel="noopener" href="${H}m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${c[0]}&dropoff[longitude]=${c[1]}&dropoff[nickname]=${encodeURIComponent(c[2])}">Uber</a><a class="btn" target="_blank" rel="noopener" href="${H}book.olacabs.com/?drop_lat=${c[0]}&drop_lng=${c[1]}&drop_name=${encodeURIComponent(c[2])}">Ola</a><a class="btn" target="_blank" rel="noopener" href="${H}www.rapido.bike">Rapido</a></div>`:'';
 const goH=i=>D[i].g?.length?`<h2 style="margin-top:12px">કેવી રીતે જવું</h2><p class="mut">ભાવ બેસતાં પહેલાં નક્કી કરો. સ્ટેશનના નામ પર દબાવો એટલે નકશો ખૂલશે.</p><div class="list">${D[i].g.map(([f,b,o,q,m,c])=>`<div><div class="row"><div class="grow"><h3>${esc(f)}</h3><p>${esc(b)}</p>${o?`<p class="mut">${esc(o)}</p>`:''}</div>${map(q)}</div>${metroH(m)}${cabH(c)}</div>`).join('')}</div>`:'';
-const stopH=i=>stops(i).map(s=>`<div class="stop"><i></i><div><div class="row"><div class="grow"><p class="mut">${esc(s.t)}</p><h3>${esc(s.n)}</h3><p>${esc(s.m)}</p></div>${map(s.q)}${s.id?`<button data-open="stop" data-id="${esc(s.id)}">બદલો</button>`:''}</div></div></div>`).join('');
+const stopH=i=>stops(i).map(s=>`<div class="stop"><i></i><div><div class="row"><div class="grow"><p class="mut">${esc(s.t)}</p><h3>${esc(s.n)}</h3>${s.o?`<p class="open"><b>ખુલ્લું</b> ${esc(s.o)}</p>`:''}<p>${esc(s.m)}</p></div>${map(s.q)}${s.id?`<button data-open="stop" data-id="${esc(s.id)}">બદલો</button>`:''}</div></div></div>`).join('');
 function draw(){
  const n=calc(),t0=pd(now()),diff=Math.round((dt(D[0].d)-t0)/864e5),cur=diff<=0&&diff>-D.length?-diff:-1;
  $('cd').textContent=diff>0?diff+' દિવસ':cur>=0?'દિવસ '+(cur+1):'જય ગંગે';$('cdt').textContent=diff>0?'ટ્રીપ શરૂ થવામાં બાકી':cur>=0?D[cur].c:'ટ્રીપ પૂરી થઈ';
